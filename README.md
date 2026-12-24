@@ -17,7 +17,7 @@ MySQL 8 · MySQL Workbench
 
 ---
 
-## 🧹 Data cleaning
+## Data cleaning
 1. **Found a silent data-loss bug.** The first import showed only 6,017 planets, and the earliest discovery as 1995, even though the first exoplanets were found in 1992. No planet had a missing star temperature, which is suspicious for real space data.
 2. **Cause:** the import wizard dropped every row that had a blank in a numeric column.
 3. **Fix:** re-imported all columns as text, then built a cleaning **view** (`planets`) that converts blanks to `NULL` with `NULLIF` and casts the text to numbers with `CAST`. This recovered **471 planets (7% of the data)**.
@@ -66,7 +66,7 @@ Planet hunting shifted from the wobble method to the transit method in the 2010s
 | Larger than Jupiter (> 15 × Earth) | 3.8% |
 | Unknown | 0.8% |
 
-⚠️ **Detection bias:** big planets produce stronger signals and are easier to detect, so the catalogue over-represents large planets. It shows what our telescopes can see, not the true mix of planets in the galaxy.
+**! Detection bias:** big planets produce stronger signals and are easier to detect, so the catalogue over-represents large planets. It shows what our telescopes can see, not the true mix of planets in the galaxy.
 - *Size classes follow the ones used in Kepler-mission research. SQL: `CASE WHEN` (first match wins), `NULL` handling*
 
 ### 5. How common are "hot Jupiters"?
@@ -82,7 +82,7 @@ Planet hunting shifted from the wobble method to the transit method in the 2010s
 ### 7. Could any planet be Earth-like?
 - A simple filter (size 0.8–1.5 × Earth **and** equilibrium temperature 180–310 K) finds **29 candidates**.
 - The closest is **Proxima Centauri b, just 4.2 light-years away**. The list also includes **TRAPPIST-1 e, f and g**, some of the most-studied potentially habitable worlds.
-- ⚠️ This is a rough filter for exploration, **not** an official habitability assessment.
+- This is a rough filter for exploration, **not** an official habitability assessment.
 - *SQL: `BETWEEN`, multiple conditions*
 
 ### 8. How near and how far are they?
@@ -92,16 +92,16 @@ Planet hunting shifted from the wobble method to the transit method in the 2010s
 
 ---
 
-## 💡 What I learned
+## What I learned
 - Validating an import (row counts, minimum/maximum checks, "suspiciously complete" columns) can catch silent data loss.
 - Window functions run **after** `WHERE`, so filtering on a rank needs a CTE or subquery.
 - Data can carry **measurement bias**; good analysis explains what the data can and can't say.
 
-## 📁 Files
+## Files
 - `exoplanets_analysis.sql`: all the queries, from setup and cleaning to the 8 questions, with comments
 - `README.md`: this file
 
-## ▶️ How to run
+## How to run
 1. Download the CSV from the NASA Exoplanet Archive (PSCompPars table, the columns listed above).
 2. In MySQL, create a database `space` and import the CSV as table `exoplanets`, **with all columns as text**.
 3. Run `exoplanets_analysis.sql` top to bottom.
