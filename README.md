@@ -1,4 +1,4 @@
-# 🪐 Exploring 6,488 Exoplanets with SQL
+# Exploring 6,488 Exoplanets with SQL
 
 An exploratory data analysis of every confirmed exoplanet (planets outside our solar system), using NASA's public data and **MySQL**.
 
@@ -6,13 +6,13 @@ An exploratory data analysis of every confirmed exoplanet (planets outside our s
 
 ---
 
-## 📦 Data
+## Data
 - **Source:** [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), *Planetary Systems Composite Parameters* table (one row per confirmed planet)
 - **Downloaded:** December 2026
 - **Size:** 6,488 confirmed planets
 - **Columns used:** planet name, host star, number of planets in the system, discovery method, discovery year, discovery facility, orbital period, radius, mass, equilibrium temperature, star temperature, distance
 
-## 🛠️ Tools
+## Tools
 MySQL 8 · MySQL Workbench
 
 ---
@@ -27,7 +27,7 @@ MySQL 8 · MySQL Workbench
 
 ---
 
-## 🔍 Questions and findings
+## Questions and findings
 
 ### 1. How has planet discovery grown over time?
 - Discoveries rose from a handful a year in the 1990s to over a thousand in a single year.
